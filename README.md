@@ -1,226 +1,181 @@
-***# Twiggy Genie 🍃***
+# 🍃 Twiggy Genie
+
+### Your Smart Food Ordering Assistant
+
+<p align="center">
+  <strong>Discover Restaurants • Explore Menus • Order Food • Track Deliveries</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/MCP-Enabled-7B61FF?style=for-the-badge" />
+</p>
+
+---
+
+## 🌟 About The Project
+
+**Twiggy Genie** is a food ordering web application designed to make food discovery and ordering easier.
+
+Users can explore restaurants, browse menus, manage their shopping cart, preview orders, and track order status through a simple web interface.
+
+The project combines a React frontend, FastAPI backend, SQLite database, and a Streamable HTTP MCP server.
 
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 🔐 Authentication | User registration and login |
+| 👤 User Profile | Manage user details and preferences |
+| 🍽️ Restaurant Discovery | Search and filter restaurants |
+| 📋 Digital Menu | Browse available food items |
+| 🥗 Food Preferences | Vegetarian and dietary preference checks |
+| ⚠️ Allergen Safety | Validate allergen restrictions |
+| 🛒 Smart Cart | Add, view, and manage cart items |
+| 🧾 Order Preview | Review order before confirmation |
+| 💰 Order Protection | Additional confirmation above ₹2,000 |
+| 📦 Order Tracking | Track order status and estimated delivery |
+| ❌ Cancellation | Cancel eligible orders |
+| 🔄 Order Simulation | Simulate the order lifecycle |
+
+## 🛠️ Tech Stack
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,fastapi,react,vite,sqlite,git,github" />
+</p>
 
-***\*\*Twiggy Genie\*\* is an AI-powered food ordering assistant that helps users discover restaurants, explore menus, manage carts, and place and track food orders.***
+- **Frontend:** React + Vite
+- **Backend:** Python + FastAPI
+- **Database:** SQLite
+- **MCP Integration:** Python MCP SDK
+- **Version Control:** Git & GitHub
 
+## 🏗️ Project Architecture
 
+```text
+Twiggy Genie
+│
+├── frontend/          # React web application
+│   └── src/           # UI components and application logic
+│
+├── backend/           # FastAPI backend
+│   ├── auth.py        # Authentication
+│   ├── commerce.py    # Food ordering operations
+│   ├── main.py        # API application
+│   └── mcp_server.py  # MCP server and tools
+│
+├── data/              # Restaurant and food datasets
+│
+├── evaluation/        # Local evaluation tests
+│
+├── README.md
+└── ARCHITECTURE.md
+```
 
-***## Features***
+## 🔌 MCP Tools
 
+The MCP server currently exposes 10 tools:
 
+1. `search_restaurants`
+2. `get_restaurant_menu`
+3. `get_user_profile`
+4. `add_to_cart`
+5. `view_cart`
+6. `preview_order`
+7. `place_order`
+8. `track_order`
+9. `cancel_order`
+10. `simulate_order`
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.12+
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sanya-1612/twiggy-genie.git
+cd twiggy-genie
+```
 
-***- User registration and login***
+### 2. Start the Backend
 
-***- User profile management***
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
+```
 
-***- Restaurant search and filtering***
+### 3. Start the MCP Server
 
-***- Restaurant menu browsing***
+Open another terminal:
 
-***- Vegetarian and dietary preference support***
+```powershell
+.\.venv\Scripts\python.exe -m backend.mcp_server
+```
 
-***- Allergen and food safety checks***
+### 4. Start the Frontend
 
-***- Add items to cart and view cart***
+Open another terminal:
 
-***- Order preview and confirmation***
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-***- Large-order confirmation for orders above ₹2,000***
+### 🌐 Local Development URLs
 
-***- Order placement and tracking***
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://127.0.0.1:8000 |
+| MCP Endpoint | http://127.0.0.1:8001/mcp |
 
-***- Order cancellation***
+## 🧪 Evaluation
 
-***- Order status simulation***
+Run the local evaluation suite:
 
-***- MCP server with 10 tools***
+```powershell
+.\.venv\Scripts\python.exe evaluation/evaluate.py
+```
 
-***- Local evaluation script with 31 checks***
+The current local evaluation script contains 31 checks. These are project-level checks, not an official challenge score.
 
+## 🔒 Safety & Validation
 
+- Dietary preference validation
+- Allergen restriction checks
+- Restaurant availability validation
+- Order total verification
+- Additional confirmation for large orders
+- Order preview confirmation before placement
 
-***## Technology Stack***
+## 🚧 Current Development Status
 
+- [x] Authentication and user profiles
+- [x] Restaurant and menu search
+- [x] Cart management
+- [x] Order preview and placement
+- [x] Order tracking and lifecycle simulation
+- [x] MCP server with 10 tools
+- [x] Local evaluation suite
+- [ ] Full frontend-to-MCP integration
+- [ ] LLM-powered conversational agent
+- [ ] Public application deployment
 
+## 🎯 Project Goal
 
-***| Component | Technology |***
+To build a convenient food ordering experience that combines web technologies, structured commerce APIs, and MCP-based tool integration.
 
-***|---|---|***
+---
 
-***| Frontend | React + Vite |***
-
-***| Backend | Python + FastAPI |***
-
-***| Database | SQLite |***
-
-***| MCP | Python MCP SDK |***
-
-***| Evaluation | Python |***
-
-
-
-***## Project Structure***
-
-
-
-***```text***
-
-***twiggy-genie/***
-
-***├── backend/***
-
-***│   ├── auth.py***
-
-***│   ├── commerce.py***
-
-***│   ├── main.py***
-
-***│   └── mcp\_server.py***
-
-***├── data/***
-
-***├── evaluation/***
-
-***│   └── evaluate.py***
-
-***├── frontend/***
-
-***├── ARCHITECTURE.md***
-
-***└── README.md***
-
-***```***
-
-
-
-***## Run Locally***
-
-
-
-***### 1. Start Backend***
-
-
-
-***```powershell***
-
-***.\\.venv\\Scripts\\python.exe -m uvicorn backend.main:app --reload***
-
-***```***
-
-
-
-***Backend URL: `http://127.0.0.1:8000`***
-
-
-
-***### 2. Start MCP Server***
-
-
-
-***```powershell***
-
-***.\\.venv\\Scripts\\python.exe -m backend.mcp\_server***
-
-***```***
-
-
-
-***MCP endpoint: `http://127.0.0.1:8001/mcp`***
-
-
-
-***### 3. Start Frontend***
-
-
-
-***Open a new terminal:***
-
-
-
-***```powershell***
-
-***cd frontend***
-
-***npm run dev***
-
-***```***
-
-
-
-***Frontend URL: `http://localhost:5173`***
-
-
-
-***## MCP Tools***
-
-
-
-***The MCP server currently exposes these 10 tools:***
-
-
-
-***1. `search\_restaurants`***
-
-***2. `get\_restaurant\_menu`***
-
-***3. `get\_user\_profile`***
-
-***4. `add\_to\_cart`***
-
-***5. `view\_cart`***
-
-***6. `preview\_order`***
-
-***7. `place\_order`***
-
-***8. `track\_order`***
-
-***9. `cancel\_order`***
-
-***10. `simulate\_order`***
-
-
-
-***## Evaluation***
-
-
-
-***Run the local evaluation script:***
-
-
-
-***```powershell***
-
-***.\\.venv\\Scripts\\python.exe evaluation/evaluate.py***
-
-***```***
-
-
-
-***The local evaluation suite contains 31 checks. Its result is a local project test result, not an official challenge score.***
-
-
-
-***## Current Limitations***
-
-
-
-***- The frontend assistant currently uses rule-based command handling rather than a connected large language model.***
-
-***- The frontend currently communicates directly with the REST API; full frontend-to-MCP integration remains pending.***
-
-***- Public deployment and AWS integration are not configured yet.***
-
-
-
-***## Project Status***
-
-
-
-***Twiggy Genie has a working local frontend, backend, authentication, commerce flow, order lifecycle simulation, and MCP server.***
-
-
-
-***\*\*Note:\*\* This project is currently configured for local development. Public deployment and external cloud services have not been set up.***
-
+<p align="center">
+  Made with 💚 for smarter food ordering
+  <br/>
+  <strong>🍃 Twiggy Genie</strong>
+</p>
