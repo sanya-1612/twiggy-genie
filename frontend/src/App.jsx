@@ -23,7 +23,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(null);
   const [largeConfirm, setLargeConfirm] = useState(false);
-  const [orderId, setOrderId] = useState("");
+  const [orderId, setOrderId] = useState(localStorage.getItem("twiggy_order_id") || "");
   const [orderEta, setOrderEta] = useState(null);
 
   async function request(path, options = {}) {
@@ -136,6 +136,7 @@ export default function App() {
       body: JSON.stringify({ confirmation_id: preview.confirmation_id })
     });
     setOrderId(data.order_id);
+    localStorage.setItem("twiggy_order_id", data.order_id);
     setOrderEta(data.estimated_delivery_at || null);
     setPreview(null);
     setLargeConfirm(false);
@@ -317,6 +318,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
