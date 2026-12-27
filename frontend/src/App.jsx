@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem("twiggy_token") || "");
@@ -24,6 +24,7 @@ export default function App() {
   const [preview, setPreview] = useState(null);
   const [largeConfirm, setLargeConfirm] = useState(false);
   const [orderId, setOrderId] = useState("");
+  const [orderEta, setOrderEta] = useState(null);
 
   async function request(path, options = {}) {
     const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
@@ -135,6 +136,7 @@ export default function App() {
       body: JSON.stringify({ confirmation_id: preview.confirmation_id })
     });
     setOrderId(data.order_id);
+    setOrderEta(data.estimated_delivery_at || null);
     setPreview(null);
     setLargeConfirm(false);
     await refreshCart();
@@ -308,13 +310,17 @@ export default function App() {
             </>}
           </div>}
 
-          {orderId && <div className="order-success"><span>✓</span><div><strong>Order placed!</strong><p>Your order ID: {orderId}</p></div></div>}
+          {orderId && <div className="order-success"><span>✓</span><div><strong>Order placed!</strong><p>Your order ID: {orderId}</p>{orderEta && <p>Estimated delivery: {new Date(orderEta).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</p>}</div></div>}
         </section>
       </main>
       <footer>Made with - Twiggy Genie · Smart food ordering</footer>
     </div>
   );
 }
+
+
+
+
 
 
 
