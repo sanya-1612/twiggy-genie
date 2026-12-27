@@ -164,7 +164,7 @@ export default function App() {
         await checkout();
       } else if (/track/.test(lower) && orderId) {
         const data = await request(`/api/orders/${orderId}`);
-        addMessage("bot", `Order status: ${data.status}. Order ID: ${data.id}`);
+        addMessage("bot", `Order status: ${data.status}. Order ID: ${data.id}. Estimated delivery: ${data.estimated_delivery_at ? new Date(data.estimated_delivery_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Not available"}. Time remaining: ${data.eta_minutes_remaining ?? "Not available"} minutes.`);
       } else if (/menu/.test(lower) && restaurants.length) {
         const match = restaurants.find(r => lower.includes(r.name.toLowerCase()));
         await openMenu(match || restaurants[0]);
@@ -317,6 +317,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
